@@ -12,10 +12,9 @@ Ensure you are running the latest LTS version of Node.js before proceeding. If n
 
 This section contains a general overview of topics that you will learn in this lesson.
 
-- Explain the purpose of bundlers and how they work.
-- Configure Webpack to bundle JavaScript modules.
-- Configure Webpack to handle non-JavaScript files during bundling, including using HtmlWebpackPlugin.
-- Set up Webpack's development server.
+- The purpose of bundlers and how they work.
+- Bundling with Webpack.
+- Webpack's development server.
 
 ### Bundling
 
