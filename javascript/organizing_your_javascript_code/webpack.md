@@ -106,7 +106,6 @@ export default {
   mode: "development",
   entry: "./src/index.js",
   output: {
-    filename: "main.js",
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
@@ -116,10 +115,9 @@ export default {
 You'll notice the exported object contains a few key sections:
 
 - `mode`: For now, we will just leave this in development mode, as it will be more useful to us. We will revisit this and production mode in a later lesson.
-- `entry`: A file path from the config file to whichever file is our entry point, which in this case is `src/index.js`.
+- `entry`: A relative file path from the config file to whichever file is our entry point, which in this case is `src/index.js`.
 - `output`: An object containing information about the output bundle.
-  - `filename`: The name of the output bundle - it can be anything you want.
-  - `path`: The path to the output directory, in this case, `dist`. If this directory doesn't already exist when we run Webpack, it will automatically create it for us as well. Don't worry too much about why we have the `path.resolve` part - this is just the way Webpack recommends we specify the output directory.
+  - `path`: An absolute path to the output directory, in this case, `dist`. If this directory doesn't already exist when we run Webpack, it will automatically create it for us as well. Don't worry too much about why we have the `path.resolve` part - it's just to ensure we get a proper absolute path regardless of environment.
   - `clean`: If we include this option and set it to `true`, then each time we run Webpack to bundle, it will empty the output directory first before bundling the files into it. This helps us keep `dist` clean, so it only contains the files produced by the most recent bundling.
   
 With these files all in place, let's run Webpack and see what happens!
@@ -128,7 +126,7 @@ With these files all in place, let's run Webpack and see what happens!
 npx webpack
 ```
 
-You should see that Webpack has created a `dist` directory for us containing a `main.js` file! Inside this file is...a lot of stuff... Don't worry, most of this stuff is just for development tools we will use later. If you go ahead and run this file with `node dist/main.js`, you should see `Hello, Odinite!` logged in the terminal.
+You should see that Webpack has created a `dist` directory for us containing a `main.js` file! It's combined both of our modules into a single file. Inside this file is...a lot of stuff... Don't worry, most of this stuff is just for development tools we will use later. If you go ahead and run this file with `node dist/main.js`, you should see `Hello, Odinite!` logged in the terminal.
 
 Congratulations! You've just made your first bundle with Webpack!
 
