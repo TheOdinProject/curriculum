@@ -132,42 +132,43 @@ Congratulations! You've just made your first bundle with Webpack!
 
 ### Handling HTML
 
-Let's actually include some HTML. After all, we're interested in making websites! Since HTML isn't JavaScript, Webpack can't just bundle it straight away, but there's a nifty tool we can use called `HtmlWebpackPlugin` that's just perfect for us.
+Let's actually include some HTML. After all, we're interested in making websites! In the past, bundlers only handled JavaScript by default but could be configured with things like plugins to handle non-JavaScript, such as HTML, CSS, images etc. Nowadays however, many bundlers can now handle these things automatically, and Webpack is no exception.
 
-Run the following command to install HtmlWebpackPlugin (also as a dev dependency):
+Let's make an `index.html` in our `src` directory. Put in the usual HTML boilerplate and add our `index.js` as an entry point in a module script.
 
-```bash
-npm install --save-dev html-webpack-plugin
+```html
+// src/index.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="./index.js"></script>
+    <title>Document</title>
+  </head>
+  <body></body>
+</html>
 ```
 
-We should also create a `template.html` inside `src` (you can name this file whatever you want) and fill that with the usual HTML boilerplate. **We do not need to put a script tag in this file!** HtmlWebpackPlugin will automatically add our output bundle as a script tag. We wouldn't want to double up by including our own one as well! Inside our `webpack.config.js`, we can add a few little bits.
+The only things left are to change our bundling entry point from `src/index.js` to `src/index.html` and tell Webpack to expect to handle a module script:
 
+<!-- TODO: 3 days after Webpack v5.114.0 released, remove `module: true` - behavior is currently bugged but is fixed in upcoming release https://github.com/webpack/webpack/pull/23490 -->
 ```javascript
 // webpack.config.js
 import path from "node:path";
-import HtmlWebpackPlugin from "html-webpack-plugin";
 
 export default {
   mode: "development",
-  entry: "./src/index.js",
+  entry: "./src/index.html",
   output: {
-    filename: "main.js",
+    module: true,
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: "./src/template.html",
-    }),
-  ],
 };
 ```
 
-All we're doing here is making sure our Webpack configuration has access to HtmlWebpackPlugin, then adding it as a plugin to the configuration object. Inside the HtmlWebpackPlugin constructor call, we pass in any options. For now, we're only interested in the `template` option.
-
-If we provide the path to our `src/template.html` file as a template, when we run `npx webpack` again, you'll notice our `dist` directory not only contains a `main.js` file but an `index.html` file as well (it can't combine them into one file). You'll also notice that HtmlWebpackPlugin has automatically added a deferred script tag to our `index.html` file - what a darling! If you open this file in the browser and check the browser console, you should see our lovely `"Hello, Odinite!"` string logged.
-
-We've now successfully configured Webpack to handle our HTML file and inject the appropriate script tag. Any changes to HTML we make, we can just rerun Webpack to generate fresh `dist` code.
+Now that Webpack knows to start with our HTML file, run `npx webpack` then check inside the `dist` directory. Now we have both a `dist/index.html` and `dist/index.js`. Webpack read our HTML file, found our JavaScript entry point, bundled the JavaScript into a single file, and put the result in the `dist` directory.
 
 Let's see how we'd handle CSS.
 
@@ -183,24 +184,19 @@ npm install --save-dev style-loader css-loader
 
 Back in our `webpack.config.js`, we need to add these loaders so Webpack knows what to do. Since these aren't plugins, they go in a separate section:
 
+<!-- TODO: Remove `module: true` 3 days after Webpack v5.114.0 release -->
 ```javascript
 // webpack.config.js
 import path from "node:path";
-import HtmlWebpackPlugin from "html-webpack-plugin";
 
 export default {
   mode: "development",
-  entry: "./src/index.js",
+  entry: "./src/index.html",
   output: {
-    filename: "main.js",
+    module: true,
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: "./src/template.html",
-    }),
-  ],
   module: {
     rules: [
       {
@@ -257,27 +253,9 @@ We're nearly done with the main Webpack configuration! If we have any local imag
 
 There are three different ways you could be dealing with local image files:
 
-1. **Image files used in our CSS inside `url()`**
+1. **Image files used in our CSS inside `url()` or in our HTML**
 
-   Lucky us! `css-loader` already handles this for us, so there's nothing extra to do for image paths in CSS!
-
-1. **Image files we reference in our HTML template, e.g. as the `src` of an `<img>`**
-
-   We need to install and tell Webpack to use something called `html-loader`, which will detect image file paths in our HTML template and load the right image files for us. Without this, a `src` like `./odin.png` would just be a bit of text that will no longer reference the correct file once we run Webpack to build into `dist`. Let's install it:
-
-   ```bash
-   npm install --save-dev html-loader
-   ```
-
-   Then, add the following object to the `module.rules` array within `webpack.config.js`:
-
-   ```javascript
-   // webpack.config.js
-   {
-     test: /\.html$/i,
-     use: ["html-loader"],
-   }
-   ```
+   Lucky us! Webpack and `css-loader` already handle these for us, so there's nothing extra to do for image paths in CSS or HTML!
 
 1. **Images we use in our JavaScript, where we will need to import the files**
 
@@ -307,35 +285,26 @@ There are three different ways you could be dealing with local image files:
 
    We have to import it so that the `odinImage` variable contains the correct file path, even when we bundle into `dist`. If we just wrote `image.src = "./odin.png";`, then the "file path" would just be a plain string. When we bundle into `dist`, Webpack will not magically recognize that this string in our JavaScript references a file and so will not include it in the bundle. When we import it and set the correct `asset/resource` rule, Webpack will recognize the import, include the image file when we bundle, and also make sure the imported variable contains the correct file path at the end.
 
-After all that, if we added both `html-loader` and the image `asset/resource` rule, our `webpack.config.js` would look something like this:
+After all that, our `webpack.config.js` would look something like this:
 
+<!-- TODO: Remove `module: true` 3 days after Webpack v5.114.0 release -->
 ```javascript
 // webpack.config.js
 import path from "node:path";
-import HtmlWebpackPlugin from "html-webpack-plugin";
 
 export default {
   mode: "development",
-  entry: "./src/index.js",
+  entry: "./src/index.html",
   output: {
-    filename: "main.js",
+    module: true,
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: "./src/template.html",
-    }),
-  ],
   module: {
     rules: [
       {
         test: /\.css$/i,
         use: ["style-loader", "css-loader"],
-      },
-      {
-        test: /\.html$/i,
-        use: ["html-loader"],
       },
       {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
@@ -372,16 +341,16 @@ It works by bundling your code behind the scenes (as if we ran `npx webpack`, bu
 
 Once installed, in our `webpack.config.js`, we only need to add a couple more properties somewhere in the configuration object (the order of these properties does not matter):
 
+<!-- TODO: Remove `module: true` 3 days after Webpack v5.114.0 release -->
 ```javascript
 // webpack.config.js
 import path from "node:path";
-import HtmlWebpackPlugin from "html-webpack-plugin";
 
 export default {
   mode: "development",
-  entry: "./src/index.js",
+  entry: "./src/index.html",
   output: {
-    filename: "main.js",
+    module: true,
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
@@ -389,20 +358,11 @@ export default {
   devServer: {
     watchFiles: ["./src/template.html"],
   },
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: "./src/template.html",
-    }),
-  ],
   module: {
     rules: [
       {
         test: /\.css$/i,
         use: ["style-loader", "css-loader"],
-      },
-      {
-        test: /\.html$/i,
-        use: ["html-loader"],
       },
       {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
@@ -415,7 +375,7 @@ export default {
 
 Firstly, we add a [source map](https://webpack.js.org/configuration/devtool/) by setting `eval-source-map` as a `devtool` option. If we don't do this, any error messages we get won't necessarily match up to the correct files and line numbers from our development code. In the devtools "Sources" tab, we also won't be able to find our original untouched code, making the Chrome debugger harder to use. Adding this source map will solve both of these problems for us.
 
-Secondly, by default, `webpack-dev-server` will only auto-restart when it detects any changes to files we import into our JavaScript bundle, so our HTML template will be ignored! All we need to do is add it to the dev server's array of watched files - nice and simple!
+Secondly, we make sure `webpack-dev-server` is watching our HTML file so all our `src` changes will automatically refresh the site.
 
 Once set up, we can start up the dev server using the following command:
 
