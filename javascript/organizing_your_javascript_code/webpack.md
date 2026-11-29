@@ -94,7 +94,7 @@ console.log(greeting);
 export const greeting = "Hello, Odinite!";
 ```
 
-Great, now we have an `index.js` that imports from, and so depends on, `greeting.js`. In order to bundle this, we'll also want a Webpack configuration file, which will contain all the details we need for bundling, such as the entry point, the output destination, and anything like plugins and loaders (which we will cover shortly).
+Great, now we have an `index.js` that imports from, and so depends on, `greeting.js`. In order to bundle this, we'll also want a Webpack configuration file, which will contain all the details we need for bundling, such as the entry point, the output destination, and anything other extra setup.
 
 Back in your project root (so outside of `src`), create a `webpack.config.js` file that contains the following:
 
@@ -132,7 +132,7 @@ Congratulations! You've just made your first bundle with Webpack!
 
 ### Handling HTML
 
-Let's actually include some HTML. After all, we're interested in making websites! In the past, bundlers only handled JavaScript by default but could be configured with things like plugins to handle non-JavaScript, such as HTML, CSS, images etc. Nowadays however, many bundlers can now handle these things automatically, and Webpack is no exception.
+Let's actually include some HTML. After all, we're interested in making websites! In the past, bundlers only handled JavaScript by default but could be configured with things like plugins to handle non-JavaScript, such as HTML, CSS, images etc. Nowadays however, many bundlers handle these things automatically, and Webpack is no exception.
 
 Let's make an `index.html` in our `src` directory. Put in the usual HTML boilerplate and add our `index.js` as an entry point in a module script.
 
@@ -174,62 +174,18 @@ Let's see how we'd handle CSS.
 
 ### Loading CSS
 
-We don't just need one new package for CSS, we need *two*. Gosh, what a greedy little thing... Let's install them.
+Webpack can also handle CSS by default. There are several ways you can link CSS to your site, but we'll introduce a way that's quite commonly seen in the wild, and will be extra relevant later in the curriculum when working with other tools.
 
-```bash
-npm install --save-dev style-loader css-loader
-```
-
-`css-loader` will read any CSS files we import in a JavaScript file and store the result in a string. `style-loader` then takes that string and actually adds the JavaScript code that will apply those styles to the page. Therefore, we need both.
-
-Back in our `webpack.config.js`, we need to add these loaders so Webpack knows what to do. Since these aren't plugins, they go in a separate section:
-
-<!-- TODO: Remove `module: true` 3 days after Webpack v5.114.0 release -->
-```javascript
-// webpack.config.js
-import path from "node:path";
-
-export default {
-  mode: "development",
-  entry: "./src/index.html",
-  output: {
-    module: true,
-    path: path.resolve(import.meta.dirname, "dist"),
-    clean: true,
-  },
-  module: {
-    rules: [
-      {
-        test: /\.css$/i,
-        use: ["style-loader", "css-loader"],
-      },
-    ],
-  },
-};
-```
-
-All this does is tell Webpack that if it encounters an imported file ending with `.css`, it should use the listed loaders to process that CSS file.
-
-<div class="lesson-note lesson-note--warning" markdown="1">
-
-#### Loader order matters for CSS!
-
-Notice how we put `css-loader` **at the end** of the array. We **must** set this order and not the reverse.
-
-Webpack will run the loaders starting at the end, so we want it to read the CSS file into a string with `css-loader` first, then use `style-loader` to inject the JavaScript that applies the CSS in that string to the page. It wouldn't work the same the other way round.
-
-</div>
-
-Now that Webpack knows what to do with imported CSS files, let's add some CSS! Create a `src/styles.css` with the following:
+Normally, you wouldn't be able to import CSS in your JavaScript modules, not without some finicky stuff. Bundlers like Webpack can recognise various non-JavaScript file types and bundle them accordingly, including CSS. For example, let's create a `styles.css` file in our `src` directory:
 
 ```css
-/* styles.css */
+/* src/styles.css */
 body {
   background-color: rebeccapurple;
 }
 ```
 
-You can now import your CSS file into one of your JavaScript files. `src/index.js` makes sense. We don't need anything from the imported CSS file itself. Since our CSS and style loaders will handle all of that for us, we can just use a [side effect import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#import_a_module_for_its_side_effects_only).
+You can now import your CSS file into one of your JavaScript files. `src/index.js` makes sense. We don't need anything from the imported CSS file itself, so we can just use a [side effect import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#import_a_module_for_its_side_effects_only):
 
 ```javascript
 // src/index.js
@@ -243,49 +199,15 @@ Once again, bundle with Webpack using `npx webpack`, then open `dist/index.html`
 
 #### What about link tags?
 
-Notice how we don't link our CSS file in our HTML template like we would've done before. While you could do this with one of the loaders from the next section, in the real world, projects often contain many moving parts and many modules. Eventually, it becomes easier to work with multiple smaller CSS files that you import in the modules where they're needed. There are even ways those files can be scoped only to those modules and not globally!
+You could 100% just use a `<link rel="stylesheet">` element in your HTML file as usual. In the real world, however, projects often contain many moving parts and many modules. Eventually, it becomes easier to work with multiple smaller CSS files that you import in the modules where they're needed. There are even ways those files can be scoped only to those modules and not globally!
 
-We're only introducing the minimum to allow you to import your CSS into your JavaScript, but many build tools and more sophisticated bundler configurations will do a lot more to imported CSS than what we're showing here.
+We're only introducing the minimum to allow you to import your CSS into your JavaScript, but many build tools and more sophisticated bundler configurations will do a lot more to imported CSS than what we're showing here. We just want to expose you to the idea and syntax for now.
 
 ### Loading images
 
-We're nearly done with the main Webpack configuration! If we have any local image files we want to include within our website, they will also require a little extra configuration since they're not JavaScript files.
+If we have any local image files we want to include within our website, they will require a little extra configuration.
 
-There are three different ways you could be dealing with local image files:
-
-1. **Image files used in our CSS inside `url()` or in our HTML**
-
-   Lucky us! Webpack and `css-loader` already handle these for us, so there's nothing extra to do for image paths in CSS or HTML!
-
-1. **Images we use in our JavaScript, where we will need to import the files**
-
-   If we need to use a local image file in our JavaScript (such as when manipulating the DOM to create or edit `img` elements and set their `src` attribute), we need to import the images into our JavaScript module. Since images aren't JavaScript, we need to tell Webpack that these files will be assets by adding an `asset/resource` rule. No need to install anything here. Just add the following object to the `module.rules` array within `webpack.config.js`:
-
-   ```javascript
-   // webpack.config.js
-   {
-     test: /\.(png|svg|jpg|jpeg|gif)$/i,
-     type: "asset/resource",
-   }
-   ```
-
-   You can always edit the regex in the `test` property to remove any file extensions you don't need or add any extensions you do need. What's shown above is straight from [Webpack's Asset Management guide](https://webpack.js.org/guides/asset-management/#loading-images) and will recognize most of the common image file extensions.
-
-   Then, in whatever JavaScript module we want to use that image in, we just have to default import it.
-
-   ```javascript
-   // src/index.js
-   import odinImage from "./odin.png";
-
-   const image = document.createElement("img");
-   image.src = odinImage;
-
-   document.body.appendChild(image);
-   ```
-
-   We have to import it so that the `odinImage` variable contains the correct file path, even when we bundle into `dist`. If we just wrote `image.src = "./odin.png";`, then the "file path" would just be a plain string. When we bundle into `dist`, Webpack will not magically recognize that this string in our JavaScript references a file and so will not include it in the bundle. When we import it and set the correct `asset/resource` rule, Webpack will recognize the import, include the image file when we bundle, and also make sure the imported variable contains the correct file path at the end.
-
-After all that, our `webpack.config.js` would look something like this:
+Image files used in our HTML (e.g. `src` for an `<img>` element) and CSS inside `url()` functions are automatically handled by Webpack, but what if we need to use a local image file in our JavaScript (such as when manipulating the DOM to create or edit `img` elements and set their `src` attribute)? In this case, we need to import the images into our JavaScript module. We'll need to tell Webpack that these kinds of files will be assets so it can handle them accordingly:
 
 <!-- TODO: Remove `module: true` 3 days after Webpack v5.114.0 release -->
 ```javascript
@@ -303,10 +225,6 @@ export default {
   module: {
     rules: [
       {
-        test: /\.css$/i,
-        use: ["style-loader", "css-loader"],
-      },
-      {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
         type: "asset/resource",
       },
@@ -315,15 +233,31 @@ export default {
 };
 ```
 
-You might notice that when images are included when bundling, the output image file in `dist` has a different file name (it will likely be some jumble of numbers and letters). By default, Webpack gives your bundled image files a new name by hashing their contents. You do not need to know how this works, nor do you need to dig into the details of why, nor how to change it. You just need to be aware that this is expected behavior (it's to do with preventing issues with the browser cache and matching file names).
+Seems fancy, but going by Webpack docs, setting this rule tells Webpack that if it encounters an imported module (of type PNG/SVG/JPG/JPEG/GIF) then it should treat it as an asset. What this means for Webpack is that it'll default export a file path to that file from that module import. You can always edit the regex in the `test` property to remove any file extensions you don't need or add any extensions you do need. What's shown above is straight from [Webpack's Asset Management guide](https://webpack.js.org/guides/asset-management/#loading-images) and will recognize most of the common image file extensions.
+
+Then, in whatever JavaScript module we want to use that image in, we just have to default import it.
+
+```javascript
+// src/index.js
+import odinImage from "./odin.png";
+
+const image = document.createElement("img");
+image.src = odinImage;
+
+document.body.appendChild(image);
+```
+
+The reason we have to import it is so that the `odinImage` variable contains the correct file path, even when we bundle into `dist`. If we just wrote `image.src = "./odin.png";`, then the "file path" would just be a plain string. When we bundle into `dist`, Webpack will not magically recognize that this string in our JavaScript references a file and so will not include it in the bundle. When deploying what's in `dist`, the image file won't be there! Even if we put it there, the bundle structure may not match our path, so we can't naively hard-code it. This isn't an issue with image paths in HTML or CSS, because those situations aren't ambiguous (e.g. using `url()` or a `<img>` element's `src`). Normal JavaScript strings could be anything, however, not necessarily a file path.
+
+When we import it and set the correct `asset/resource` rule, Webpack will recognize the import, include the image file when we bundle, and also make sure the imported variable contains the correct file path at the end.
+
+You might also notice that when images are included when bundling, the output image file in `dist` has a different file name (it will likely be some jumble of numbers and letters). By default, Webpack gives your bundled image files a new name by hashing their contents. You do not need to know how this works, nor do you need to dig into the details of why, nor how to change it. You just need to be aware that this is expected behavior (it's to do with preventing issues with the browser cache and matching file names).
 
 <div class="lesson-note lesson-note--tip" markdown="1">
 
 #### You only need to configure what you need
 
-You may not need everything we've mentioned. If your project does not have images with local file path sources in your HTML template, you do not need `html-loader` set up. If you aren't using any local images in your JavaScript, you won't need the image `asset/resource` rule set up.
-
-Similarly, in the future, you may end up working with things that need a special loader or plugin, such as custom fonts or preprocessors. You can always use Google or reference Webpack's documentation for instructions on what you'd need when that time comes.
+In this lesson, we're just introducing you to some basics of bundlers to get you making sites. In the future, you may end up working with things that have more sophisticated configurations, maybe with third-party loaders or plugins etc., for things such as custom fonts or preprocessors. You can always use Google or reference Webpack's documentation (or whatever bundler's documentation) for instructions on what you'd need when that time comes.
 
 </div>
 
@@ -356,14 +290,10 @@ export default {
   },
   devtool: "eval-source-map",
   devServer: {
-    watchFiles: ["./src/template.html"],
+    watchFiles: ["./src/index.html"],
   },
   module: {
     rules: [
-      {
-        test: /\.css$/i,
-        use: ["style-loader", "css-loader"],
-      },
       {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
         type: "asset/resource",
@@ -389,13 +319,13 @@ Our site will then be available via [http://localhost:8080/](http://localhost:80
 
 #### Restart the dev server upon config changes
 
-Note that the webpack-dev-server only reads your webpack configuration when you start it. If you change the webpack config file while the dev server is running, it will not reflect those config changes. Use <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to kill it then rerun `npx webpack serve` to apply the new config.  
+Note that the webpack-dev-server only reads your webpack configuration when you start it. If you change the webpack config file while the dev server is running, it will not reflect those config changes. Use <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to kill it then rerun `npx webpack serve` to apply the new config.
 
 </div>
 
 ### Rounding up
 
-Yes, yes, this all might seem like a lot. You've gone from just having some basic HTML, CSS and JS files, and not needing much else to suddenly needing this loader, that plugin, this configuration file, etc. In the real world, as apps get more complex, we need tools that can improve our development experience while optimizing things in production. Even though we're not using all of the features available to us right now, a general understanding of what these sorts of tools are doing for us is valuable. Later in the curriculum, you will use different tools that abstract a lot of these underlying mechanisms away from us. Using them and having no clue what they're actually doing for you can make things harder for you when you eventually encounter a situation that actually needs some kind of manual configuration.
+This all might seem like a lot. You've gone from just having some basic HTML, CSS and JS files, and not needing much else to suddenly needing configuration file and third-party libraries, fancy structures etc. In the real world, as apps get more complex, we need tools that can improve our development experience while optimizing things in production. Even though we're not using all of the features available to us right now, a general understanding of what these sorts of tools are doing for us is valuable. Later in the curriculum, you will use different tools that abstract a lot of these underlying mechanisms away from us. Using them and having no clue what they're actually doing for you can make things harder for you when you eventually encounter a situation that actually needs some kind of manual configuration.
 
 In a later lesson, we will introduce some extra things that can make setting up and working with Webpack much quicker and more straightforward. For now, however, it's good to get a little manual practice in.
 
