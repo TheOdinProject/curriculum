@@ -90,4 +90,3 @@ Your time is limited and your options are endless. So, you should understand wha
     - [How to Network: a Guide for Remote Software Developers & Engineers](https://arc.dev/developer-blog/how-to-network-as-remote-developer/) - covers how to build and maintain a network when the people you work with are not in the same room.
 
 </div>
-
