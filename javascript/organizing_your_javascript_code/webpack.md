@@ -275,7 +275,7 @@ It works by bundling your code behind the scenes (as if we ran `npx webpack`, bu
 
 Once installed, in our `webpack.config.js`, we only need to add a couple more properties somewhere in the configuration object (the order of these properties does not matter):
 
-<!-- TODO: Remove `module: true` 3 days after Webpack v5.114.0 release -->
+<!-- TODO: Remove `module: true` and `devServer.watchFiles` 3 days after Webpack v5.114.0 release -->
 ```javascript
 // webpack.config.js
 import path from "node:path";
