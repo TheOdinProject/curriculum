@@ -94,7 +94,7 @@ console.log(greeting);
 export const greeting = "Hello, Odinite!";
 ```
 
-Great, now we have an `index.js` that imports from, and so depends on, `greeting.js`. In order to bundle this, we'll also want a Webpack configuration file, which will contain all the details we need for bundling, such as the entry point, the output destination, and anything other extra setup.
+Great, now we have an `index.js` that imports from, and so depends on, `greeting.js`. In order to bundle this, we'll also want a Webpack configuration file, which will contain all the details we need for bundling, such as the entry point, the output destination, and any other extra setup.
 
 Back in your project root (so outside of `src`), create a `webpack.config.js` file that contains the following:
 
@@ -137,7 +137,7 @@ Let's actually include some HTML. After all, we're interested in making websites
 Let's make an `index.html` in our `src` directory. Put in the usual HTML boilerplate and add our `index.js` as an entry point in a module script.
 
 ```html
-// src/index.html
+<!-- src/index.html -->
 <!doctype html>
 <html lang="en">
   <head>
