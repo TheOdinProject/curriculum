@@ -168,7 +168,7 @@ export default {
 };
 ```
 
-Now that Webpack knows to start with our HTML file, run `npx webpack` then check inside the `dist` directory. Now we have both a `dist/index.html` and `dist/index.js`. Webpack read our HTML file, found our JavaScript entry point, bundled the JavaScript into a single file, and put the result in the `dist` directory.
+Now that Webpack knows to start with our HTML file, run `npx webpack` then check inside the `dist` directory. Now we have both a `dist/index.html` and `dist/index.js`. Webpack read our HTML file, found our JavaScript entry point, bundled the JavaScript into a single file, and put the result in the `dist` directory. Open `dist/index.htnl` in Live Preview and you should see our greeting in the devtools console.
 
 Let's see how we'd handle CSS.
 
@@ -195,7 +195,7 @@ import { greeting } from "./greeting.js";
 console.log(greeting);
 ```
 
-Once again, bundle with Webpack using `npx webpack`, then open `dist/index.html` and enjoy the beautiful purple screen!
+Once again, bundle with Webpack using `npx webpack`, then open `dist/index.html` in Live Preview and enjoy the beautiful purple screen!
 
 #### What about link tags?
 
@@ -269,9 +269,9 @@ During this lesson, did you get a bit annoyed with having to run `npx webpack` t
 npm install --save-dev webpack-dev-server
 ```
 
-You may have used something like the Live Preview VSCode extension before, where it automatically refreshes your web page whenever you save a change. `webpack-dev-server` is very similar, meaning we won't have to keep running `npx webpack` after each change we make.
+You've been using Live Preview so far. However, Live Preview is just a generic lightweight dev server meant for simple little things without much setup. Now that we have a bundler in the mix, a purpose-built dev server makes a lot more sense. With `webpack-dev-server`, we won't have to keep running `npx webpack` after each change we make.
 
-It works by bundling your code behind the scenes (as if we ran `npx webpack`, but without saving the files to `dist`), and it does this every time you save a file that's used in the bundle. We can also use something called a **source map** so that any error messages reference files and lines from our development code and not the jumbled mess inside our single bundled `.js` file!
+It works by bundling your code behind the scenes (as if we ran `npx webpack`, but without saving the files to `dist`), and it does this every time you save a file that's used in the bundle. We can also use something called a **source map** so that any error messages reference files and lines from our development code and not the jumbled mess inside our single bundled `.js` file! Being purpose-built for Webpack, it integrates well with it and is highly configurable too (though we won't need much for our purposes).
 
 Once installed, in our `webpack.config.js`, we only need to add a couple more properties somewhere in the configuration object (the order of these properties does not matter):
 
