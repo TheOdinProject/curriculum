@@ -17,11 +17,11 @@ sudo apt upgrade
 
 #### Typing passwords in the terminal
 
-When using a command in the terminal that requires you to enter your password for authentication (such as sudo), you will notice that the characters aren't visible as you type them. While it might seem like the terminal isn't responding, don't worry!
+When using a command in the terminal that requires you to enter your password for authentication (such as `sudo`), you will notice that the characters aren't visible as you type them. While it might seem like the terminal isn't responding, don't worry!
 
 This is a security feature to protect confidential information, like how password fields on websites use asterisks or dots. By not displaying the characters you write, the terminal keeps your password secure.
 
-You can still enter your password as normal and press Enter to submit it.
+You can still enter your password as normal and press <kbd>Enter</kbd> to submit it.
 
 </div>
 
@@ -41,12 +41,6 @@ Make sure your Git version is **at least** 2.28 by running this command:
 git --version
 ```
 
-If the version number is less than 2.28, you may need to add the Git PPA for a more recent version:
-
-```bash
-sudo add-apt-repository ppa:git-core/ppa
-sudo apt update
-sudo apt install git
-```
+If the version number is less than 2.28, head over to our [Discord community](https://discord.gg/fbFCkYabZB) for guidance on updating Git to a more recent version.
 
 [Return to the Setting Up Git lesson](https://www.theodinproject.com/lessons/foundations-setting-up-git#assignment)
