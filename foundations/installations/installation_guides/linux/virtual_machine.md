@@ -284,9 +284,9 @@ You should also have less performance issues overall and should now be ready to 
 
 ![ISO Eject Button](../../installations/imgs/35_iso_eject_button.png)
 
-### Step 4: Understand your new VM
+### Step 5: Understand your new VM
 
-#### Step 4.1: Close TOP in the Windows browser and open the website in your VM
+#### Step 5.1: Close TOP in the Windows browser and open the website in your VM
 
 From now on, stick with The Odin Project (TOP) website within your VM and follow the Linux instructions provided. The curriculum will often require you to copy and paste code between the lesson and your coding space, as well as the terminal. This won't work smoothly if you switch between the VM and Windows because they are entirely separate environments.
 
