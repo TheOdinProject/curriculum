@@ -123,6 +123,17 @@ You should find yourself back on the start screen. Click the **Start** button wi
 
 ![Start screen with the start button highlighted](../../installations/imgs/10_start_screen_start_button.png)
 
+> [!NOTE]
+> **Virtualization error when starting the VM**
+>
+> If you get an error like the one below after clicking **Start**, instead of the VM window opening, it means virtualization is turned off on your computer:
+>
+> ![Error message saying virtualization is disabled](../../installations/imgs/10_virtualization_error.png)
+>
+> Look for the line that names your CPU's virtualization feature. On AMD it may say `AMD-V is disabled in the BIOS`, and on Intel it may say `VT-x is disabled in the BIOS`.
+>
+> To fix it, [enable virtualization in your computer's BIOS/UEFI settings](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/virtualization_deployment_and_administration_guide/sect-troubleshooting-enabling_intel_vt_x_and_amd_v_virtualization_hardware_extensions_in_bios). If those steps don't match what you see, try these [alternative instructions for enabling virtualization in BIOS/UEFI settings](https://wiki.2n.com/faqac/en/virtualizace-vt-x-amd-v-povoleni-virtualizace-na-vasem-pocitaci-pro-spusteni-2n-access-commander-100572533.html). The setting is usually called `SVM Mode` on AMD CPUs and `Intel Virtualization Technology` (sometimes `VT-x`) on Intel CPUs, though the exact name and location depend on your manufacturer. Save your changes, let your computer restart, then click **Start** again and continue with the installation.
+
 A new window should appear that shows some images to indicate that you are loading an Oracle Virtual Machine. It will then transition to a start screen for Xubuntu called the GRUB Boot Menu. By default you have 30 seconds to choose an option by using the arrow keys and selecting via Enter. Typically the default option selected is the one you want, and in this case it's **Try or Install Xubuntu**. If you choose the wrong option just end the VM by clicking File and Close, or hitting the X button, and choosing **Power off the machine**.
 
 And yes, the screen will be small at this point. We will fix that later.
@@ -273,9 +284,9 @@ You should also have less performance issues overall and should now be ready to 
 
 ![ISO Eject Button](../../installations/imgs/35_iso_eject_button.png)
 
-### Step 4: Understand your new VM
+### Step 5: Understand your new VM
 
-#### Step 4.1: Close TOP in the Windows browser and open the website in your VM
+#### Step 5.1: Close TOP in the Windows browser and open the website in your VM
 
 From now on, stick with The Odin Project (TOP) website within your VM and follow the Linux instructions provided. The curriculum will often require you to copy and paste code between the lesson and your coding space, as well as the terminal. This won't work smoothly if you switch between the VM and Windows because they are entirely separate environments.
 
