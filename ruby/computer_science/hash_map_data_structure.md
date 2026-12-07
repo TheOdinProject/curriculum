@@ -26,14 +26,6 @@ We created our first basic hashing method.
 There is a key difference between hashing and ciphering (encryption): reversibility.
 Hashing is a one-way process. Using the above example, you can make a hash code from a name, but you cannot take a hash code and revert it back to a name. If you have a name `"Carlos"`, we can hash it to `"C"`. But it's impossible to reverse it from `"C"` back to its original form. You cannot know if it's `"Carlos"`, maybe it's `"Carla"` or `"Carrot"`. We don't know.
 
-<div class="lesson-note lesson-note--tip" markdown="1">
-
-#### Benefits of hashing
-
-Hashing is very good for security. Given a password, you can save the hash of that password rather than the password's plain text. If someone steals your hashes, they cannot know the original passwords since they are unable to reverse the hash back to the password.
-
-</div>
-
 #### Use cases
 
 What can we do with those hashes? You have probably seen it in school where a folder is organized into smaller folders, and each folder holds information about people with the same first letter:
