@@ -168,7 +168,7 @@ export default {
 };
 ```
 
-Now that Webpack knows to start with our HTML file, run `npx webpack` then check inside the `dist` directory. Now we have both a `dist/index.html` and `dist/index.js`. Webpack read our HTML file, found our JavaScript entry point, bundled the JavaScript into a single file, and put the result in the `dist` directory. Open `dist/index.htnl` in Live Preview and you should see our greeting in the devtools console.
+Now that Webpack knows to start with our HTML file, run `npx webpack` then check inside the `dist` directory. Now we have both a `dist/index.html` and `dist/index.js`. Webpack read our HTML file, found our JavaScript entry point, bundled the JavaScript into a single file, and put the result in the `dist` directory. Open `dist/index.html` in Live Preview and you should see our greeting in the devtools console.
 
 Let's see how we'd handle CSS.
 
