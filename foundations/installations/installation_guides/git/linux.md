@@ -23,11 +23,9 @@ You can still enter your password as normal and press <kbd>Enter</kbd> to submit
 
 #### Step 2: Install Git
 
-You likely have Git installed already, but to make sure that we have the most up to date version, run the following commands:
+Now you can install Git using the standard package manager:
 
 ```bash
-sudo add-apt-repository ppa:git-core/ppa
-sudo apt update
 sudo apt install git
 ```
 
@@ -39,6 +37,14 @@ Make sure your Git version is **at least** 2.28 by running this command:
 git --version
 ```
 
-If the version number is less than 2.28, follow the instructions from the beginning again.
+If the version number is less than 2.28, run the following commands:
+
+```bash
+sudo add-apt-repository ppa:git-core/ppa
+sudo apt update
+sudo apt install git
+```
+
+Then check your Git version again. If it's still less than 2.28, head over to our [Discord community](https://discord.gg/fbFCkYabZB) for help.
 
 [Return to the Setting Up Git lesson](https://www.theodinproject.com/lessons/foundations-setting-up-git#assignment)
