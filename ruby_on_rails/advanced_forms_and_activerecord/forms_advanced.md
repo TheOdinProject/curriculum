@@ -161,7 +161,7 @@ Don't get discouraged if you get some real head-scratcher moments when building 
 
 `simple_form` is a gem by Platformatec which can really make your life easier (if you aren't doing anything too crazy).  It provides lots of user-friendly features for building forms and is in wide use today.
 
-It's up to you to check out [the documentation for `simple_form`](https://github.com/plataformatec/simple_form) and start using it in your own applications as desired.
+It's up to you to check out [the documentation for `simple_form`](https://github.com/heartcombo/simple_form) and start using it in your own applications as desired.
 
 ### Miscellania: blank submissions that mean delete
 
@@ -191,7 +191,7 @@ The best part?  This is more or less the most complicated conceptual stuff with 
 
 This section contains helpful links to related content. It isn't required, so consider it supplemental.
 
-- [Simple Form Documentation on GitHub](https://github.com/plataformatec/simple_form)
+- [Simple Form Documentation on GitHub](https://github.com/heartcombo/simple_form)
 - [`accepts_nested_attributes_for` documentation](http://api.rubyonrails.org/classes/ActiveRecord/NestedAttributes/ClassMethods.html)
 - [Another example of a nested form on Stack Overflow](http://stackoverflow.com/questions/15648396/rails-how-to-manage-nested-attributes-without-using-accepts-nested-attributes?rq=1)
 - [Using `inverse_of` to make `accepts_nested_attributes_for` work for `has_many :through` relationships](http://robots.thoughtbot.com/accepts-nested-attributes-for-with-has-many-through)

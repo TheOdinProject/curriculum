@@ -132,7 +132,7 @@ request.send(null);
 
 Ouch. That was painful.
 
-Developers, feeling the pain of having to write that stuff out, began writing 3rd party libraries to take care of this and make it much easier to use. Some of the more popular libraries are [axios](https://github.com/mzabriskie/axios) and [superagent](https://github.com/visionmedia/superagent), both of which have their strengths and weaknesses.
+Developers, feeling the pain of having to write that stuff out, began writing 3rd party libraries to take care of this and make it much easier to use. Some of the more popular libraries are [axios](https://github.com/axios/axios) and [superagent](https://github.com/forwardemail/superagent), both of which have their strengths and weaknesses.
 
 Nowadays, however, web browsers have a simpler native function for making HTTP requests, and that's the one we're going to use and stick with for now. Meet `fetch`:
 

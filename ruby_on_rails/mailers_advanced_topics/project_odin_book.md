@@ -22,7 +22,7 @@ Keep the following requirements in mind. We'll cover specific steps to get start
 
 1. Use PostgreSQL for your database from the beginning (not SQLite3), that way your deployment will go much more smoothly.
 1. Users must sign in to see anything except the sign in page.
-1. User sign-in should use the [Devise](https://github.com/plataformatec/devise) gem. Devise gives you all sorts of helpful methods so you no longer have to write your own user passwords, sessions, and `#current_user` methods. See the [Railscast on Devise](http://railscasts.com/episodes/209-introducing-devise?view=asciicast) (which uses Rails 3) for a step-by-step introduction. The docs will be fully current.
+1. User sign-in should use the [Devise](https://github.com/heartcombo/devise) gem. Devise gives you all sorts of helpful methods so you no longer have to write your own user passwords, sessions, and `#current_user` methods. See the [Railscast on Devise](http://railscasts.com/episodes/209-introducing-devise?view=asciicast) (which uses Rails 3) for a step-by-step introduction. The docs will be fully current.
 1. Users can send follow requests to other users.
 1. Users can create posts (begin with text only).
 1. Users can like posts.
@@ -48,7 +48,7 @@ Keep the following requirements in mind. We'll cover specific steps to get start
 1. Think through the data architecture required to make this work. There are a lot of models and a lot of associations, so take the time to plan out your approach.
 1. Build the new PostgreSQL Rails app `$ rails new odinbook --database=postgresql`, initialize the Git repo and update the README to link back to this page.
 1. Work your way down the list above! Each step will involve a new challenge but you've got the tools.
-1. You can populate data like users and posts using the [Faker](https://github.com/stympy/faker) gem, which is basically just a library of sample names and emails. It may just be easier, though, for you to write your own seeds in the `db/seeds.rb` file, which gets run if you type `$ rake db:seed`.
+1. You can populate data like users and posts using the [Faker](https://github.com/faker-ruby/faker) gem, which is basically just a library of sample names and emails. It may just be easier, though, for you to write your own seeds in the `db/seeds.rb` file, which gets run if you type `$ rake db:seed`.
 
 #### Final step
 
