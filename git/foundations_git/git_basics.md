@@ -92,6 +92,8 @@ This section contains a general overview of topics that you will learn in this l
 
 Finally, let's upload your work to the GitHub repository you created at the start of this tutorial.
 
+The `git push` command uploads your committed changes to a remote repository. You can specify the remote and branch explicitly, as in `git push origin main`, to control where your commits are sent.
+
 1. Type `git push`. To be more specific, type `git push origin main`. Since you are not dealing with another branch (other than *main*) or a different remote (as mentioned above), you can leave it as `git push` to save a few keystrokes. **NOTE: If at this point you receive a message that says "Support for password authentication was removed on August 13, 2021. Please use a personal access token instead.", you have followed the steps incorrectly and cloned with HTTPS, not SSH. Please follow the steps for [switching remote URLs from HTTPS to SSH](https://docs.github.com/en/get-started/getting-started-with-git/managing-remote-repositories?platform=linux#switching-remote-urls-from-https-to-ssh) to change your remote to SSH, then attempt to push to Github.**
 
 1. Type `git status` one final time. It should output "*Your branch is up to date with 'origin/main'. nothing to commit, working tree clean*".
