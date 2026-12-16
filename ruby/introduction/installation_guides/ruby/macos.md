@@ -88,7 +88,7 @@ We can now (finally) install Ruby! Our curriculum currently uses version 3.4.13,
    rbenv install 3.4.13 --verbose
    ```
 
-   This command will take 10-15 minutes to complete. The `--verbose` flag will show you what's going on so you can be sure it hasn't gotten stuck. While it installs, take this time to watch [funny jumping goats video](https://www.youtube.com/watch?v=X2CYWg9-2N0) or to get a glass of water.
+   This command will take 10-15 minutes to complete. The `--verbose` flag will show you what's going on so you can be sure it hasn't gotten stuck. While it installs, take this time to watch [funny jumping goats video](https://youtu.be/I-gQNatwxII) or to get a glass of water.
 
 1. Once Ruby is installed, you need to tell rbenv which version to use by default. Inside the terminal, run:
 

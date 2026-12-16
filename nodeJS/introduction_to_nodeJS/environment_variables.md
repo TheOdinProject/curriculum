@@ -28,7 +28,7 @@ Or perhaps you're building an API connected to a database, but you want to use a
 There are multiple ways you can load environment variables, though some are more cumbersome or may not have stable support yet in many Node versions. One way is by defining the environment variables and their values directly in the command to run your code. Instead of running your app with just `node index.js`, you could run the following (note that quotes are optional for values that do not contain certain special characters like spaces or `=`):
 
 ```bash
-NODE_ENV=prod VIDEO_URL="https://www.youtube.com/watch?v=X2CYWg9-2N0" node index.js
+NODE_ENV=prod VIDEO_URL="https://youtu.be/I-gQNatwxII" node index.js
 ```
 
 In the above, we define environment variables called `NODE_ENV` and `VIDEO_URL`, and assign them their respective values. Now any part of our code that uses those variables will have those values, just like function parameters! The convention for naming environment variables is to use `UPPER_SNAKE_CASE` (sometimes endearingly referred to as `SCREAMING_SNAKE_CASE` or `SHOUTY_CASE`).
@@ -40,7 +40,7 @@ You might see that this could quickly get quite cumbersome though, especially if
 Instead of setting environment variables directly in the command for running your code, you can use the shell command `export`, which will save environment variables and their values to the current shell session.
 
 ```bash
-export NODE_ENV=prod VIDEO_URL="https://www.youtube.com/watch?v=X2CYWg9-2N0"
+export NODE_ENV=prod VIDEO_URL="https://youtu.be/I-gQNatwxII"
 ```
 
 The above command will set the two environment variables in the current shell environment only, meaning if you were to open a new shell, it would not have access to those environment variables since it's a new environment. If we ran `node index.js` in the first shell (the one with the environment variables set), anything that used the `NODE_ENV` environment variable would have the value `"prod"`. If we instead ran `node index.js` in the second shell, it would have the value `undefined` instead since nothing was set in its environment. Neat, no?
@@ -57,7 +57,7 @@ Node (as of v24.10) has built-in stable support for files containing environment
 # .env
 
 NODE_ENV=prod
-VIDEO_URL="https://www.youtube.com/watch?v=X2CYWg9-2N0"
+VIDEO_URL="https://youtu.be/I-gQNatwxII"
 ```
 
 **This file must be added to your `.gitignore` file** to keep secrets safe from being published!
