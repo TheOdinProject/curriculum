@@ -37,6 +37,8 @@ This course will frequently link resources from LaunchSchool and they recently i
 
 Please be aware that their chatbot also may appear in between paragraphs as you read, asking you comprehension-based questions. You should avoid these as well.
 
+If you prefer to minimize the chatbot altogether, there is an adjustable divider between the chapter you are reading and the chatbot section. You may drag the divider all the way to the edge of your screen to make the chatbot section smaller and smaller until it is completely hidden.
+
 If you are ever stuck on a problem or confused about any of the content you are reading, you should reach out to us in [our Discord server](https://discord.com/invite/fbFCkYabZB) instead.
 
 </div>
