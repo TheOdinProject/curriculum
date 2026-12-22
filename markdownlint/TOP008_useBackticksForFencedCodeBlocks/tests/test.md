@@ -30,7 +30,7 @@ Parent and nested code blocks should both individually flag if tildes are used i
 
 1. List item
 
-   ~~~text
+   ~~~text title=~/example.txt
    Indented code blocks are treated all the same.
    ~~~
 

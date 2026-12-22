@@ -8,13 +8,13 @@ module.exports = {
   ),
   function: function TOP008(params, onError) {
     const fencedCodeBlocks = params.lines.reduce((codeBlocks, currentLine, index) => {
-      const trimmedLine = currentLine.trim();
+      const delimiter = currentLine.match(/^\s*(~{3,})/);
 
-      if (trimmedLine.startsWith("~~~")) {
+      if (delimiter) {
         codeBlocks.push({
           lineNumber: index + 1,
           text: currentLine,
-          tildeCount: trimmedLine.lastIndexOf("~") + 1,
+          tildeCount: delimiter[1].length,
           startingColumn: currentLine.indexOf("~") + 1,
         });
       }
