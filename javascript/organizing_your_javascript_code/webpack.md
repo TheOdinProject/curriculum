@@ -150,9 +150,8 @@ Let's make an `index.html` in our `src` directory. Put in the usual HTML boilerp
 </html>
 ```
 
-The only things left are to change our bundling entry point from `src/index.js` to `src/index.html` and tell Webpack to expect to handle a module script:
+The only thing left is to change our bundling entry point from `src/index.js` to `src/index.html`:
 
-<!-- TODO: 3 days after Webpack v5.114.0 released, remove `module: true` - behavior is currently bugged but is fixed in upcoming release https://github.com/webpack/webpack/pull/23490 -->
 ```javascript
 // webpack.config.js
 import path from "node:path";
@@ -161,7 +160,6 @@ export default {
   mode: "development",
   entry: "./src/index.html",
   output: {
-    module: true,
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
@@ -207,9 +205,8 @@ We're only introducing the minimum to allow you to import your CSS into your Jav
 
 If we have any local image files we want to include within our website, they will require a little extra configuration.
 
-Image files used in our HTML (e.g. `src` for an `<img>` element) and CSS inside `url()` functions are automatically handled by Webpack, but what if we need to use a local image file in our JavaScript (such as when manipulating the DOM to create or edit `img` elements and set their `src` attribute)? In this case, we need to import the images into our JavaScript module. We'll need to tell Webpack that these kinds of files will be assets so it can handle them accordingly:
+Image files used in our HTML (e.g. `src` for an `<img>` element) and CSS inside `url()` functions are automatically handled by Webpack, but what if we need to use a local image file in our JavaScript (such as when manipulating the DOM to create or edit `img` elements and set their `src` attribute)? In this case, we need to import the images into our JavaScript module. There are several ways Webpack could handle these but in our case, we want to tell Webpack that these kinds of files will be assets so it can handle them accordingly:
 
-<!-- TODO: Remove `module: true` 3 days after Webpack v5.114.0 release -->
 ```javascript
 // webpack.config.js
 import path from "node:path";
@@ -218,7 +215,6 @@ export default {
   mode: "development",
   entry: "./src/index.html",
   output: {
-    module: true,
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
@@ -233,7 +229,7 @@ export default {
 };
 ```
 
-Seems fancy, but going by Webpack docs, setting this rule tells Webpack that if it encounters an imported module (of type PNG/SVG/JPG/JPEG/GIF) then it should treat it as an asset. What this means for Webpack is that it'll default export a file path to that file from that module import. You can always edit the regex in the `test` property to remove any file extensions you don't need or add any extensions you do need. What's shown above is straight from [Webpack's Asset Management guide](https://webpack.js.org/guides/asset-management/#loading-images) and will recognize most of the common image file extensions.
+Seems fancy, but going by Webpack docs, setting this rule tells Webpack that if it encounters an imported module (of type PNG/SVG/JPG/JPEG/GIF) then it should treat it as an asset. What this means for Webpack is that it'll default export a path to that file from that module import. You can always edit the regex in the `test` property to remove any file extensions you don't need or add any extensions you do need. What's shown above is straight from [Webpack's Asset Management guide](https://webpack.js.org/guides/asset-management/#loading-images) and will recognize most of the common image file extensions.
 
 Then, in whatever JavaScript module we want to use that image in, we just have to default import it.
 
@@ -273,9 +269,8 @@ You've been using Live Preview so far. However, Live Preview is just a generic l
 
 It works by bundling your code behind the scenes (as if we ran `npx webpack`, but without saving the files to `dist`), and it does this every time you save a file that's used in the bundle. We can also use something called a **source map** so that any error messages reference files and lines from our development code and not the jumbled mess inside our single bundled `.js` file! Being purpose-built for Webpack, it integrates well with it and is highly configurable too (though we won't need much for our purposes).
 
-Once installed, in our `webpack.config.js`, we only need to add a couple more properties somewhere in the configuration object (the order of these properties does not matter):
+Once installed, in our `webpack.config.js`, we only need one more thing. Since Webpack bundles our code, all the line numbers and even file names would change, which isn't exactly helpful if we're trying to build things and debug issues! This is where we add a [source map](https://webpack.js.org/configuration/devtool/). This allows Webpack to still bundle the code but report files and lines relative to our source code in things like error messages or stack traces, as well as include including the original source code in devtools so we can still use the Chrome debugger. As you can see in the Webpack docs, there are many different types of source maps for different purposes, but we'll go with one of the recommended development ones we've tested:
 
-<!-- TODO: Remove `module: true` and `devServer.watchFiles` 3 days after Webpack v5.114.0 release -->
 ```javascript
 // webpack.config.js
 import path from "node:path";
@@ -284,14 +279,10 @@ export default {
   mode: "development",
   entry: "./src/index.html",
   output: {
-    module: true,
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
   devtool: "eval-source-map",
-  devServer: {
-    watchFiles: ["./src/index.html"],
-  },
   module: {
     rules: [
       {
@@ -302,10 +293,6 @@ export default {
   },
 };
 ```
-
-Firstly, we add a [source map](https://webpack.js.org/configuration/devtool/) by setting `eval-source-map` as a `devtool` option. If we don't do this, any error messages we get won't necessarily match up to the correct files and line numbers from our development code. In the devtools "Sources" tab, we also won't be able to find our original untouched code, making the Chrome debugger harder to use. Adding this source map will solve both of these problems for us.
-
-Secondly, we make sure `webpack-dev-server` is watching our HTML file so all our `src` changes will automatically refresh the site.
 
 Once set up, we can start up the dev server using the following command:
 
