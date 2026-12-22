@@ -205,7 +205,7 @@ We're only introducing the minimum to allow you to import your CSS into your Jav
 
 If we have any local image files we want to include within our website, they will require a little extra configuration.
 
-Image files used in our HTML (e.g. `src` for an `<img>` element) and CSS inside `url()` functions are automatically handled by Webpack, but what if we need to use a local image file in our JavaScript (such as when manipulating the DOM to create or edit `img` elements and set their `src` attribute)? In this case, we need to import the images into our JavaScript module. We'll need to tell Webpack that these kinds of files will be assets so it can handle them accordingly:
+Image files used in our HTML (e.g. `src` for an `<img>` element) and CSS inside `url()` functions are automatically handled by Webpack, but what if we need to use a local image file in our JavaScript (such as when manipulating the DOM to create or edit `img` elements and set their `src` attribute)? In this case, we need to import the images into our JavaScript module. There are several ways Webpack could handle these but in our case, we want to tell Webpack that these kinds of files will be assets so it can handle them accordingly:
 
 ```javascript
 // webpack.config.js
@@ -229,7 +229,7 @@ export default {
 };
 ```
 
-Seems fancy, but going by Webpack docs, setting this rule tells Webpack that if it encounters an imported module (of type PNG/SVG/JPG/JPEG/GIF) then it should treat it as an asset. What this means for Webpack is that it'll default export a file path to that file from that module import. You can always edit the regex in the `test` property to remove any file extensions you don't need or add any extensions you do need. What's shown above is straight from [Webpack's Asset Management guide](https://webpack.js.org/guides/asset-management/#loading-images) and will recognize most of the common image file extensions.
+Seems fancy, but going by Webpack docs, setting this rule tells Webpack that if it encounters an imported module (of type PNG/SVG/JPG/JPEG/GIF) then it should treat it as an asset. What this means for Webpack is that it'll default export a path to that file from that module import. You can always edit the regex in the `test` property to remove any file extensions you don't need or add any extensions you do need. What's shown above is straight from [Webpack's Asset Management guide](https://webpack.js.org/guides/asset-management/#loading-images) and will recognize most of the common image file extensions.
 
 Then, in whatever JavaScript module we want to use that image in, we just have to default import it.
 
