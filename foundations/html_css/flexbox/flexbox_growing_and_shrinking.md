@@ -60,7 +60,7 @@ An important implication to notice here is that when you specify `flex-grow` or 
 
 #### Flex-basis
 
-`flex-basis` sets the initial size of a flex item, so any sort of `flex-grow`ing or `flex-shrink`ing starts from that baseline size. The shorthand value defaults to `flex-basis: 0%`. The reason we had to change it to `auto` in the `flex-shrink` example is that with the basis set to `0`, those items would ignore the item's width, and everything would shrink evenly. Using `auto` as a flex-basis tells the item to check for a width declaration (`width: 250px`).
+`flex-basis` sets the initial size of a flex item, so any sort of `flex-grow`ing or `flex-shrink`ing starts from that baseline size. The shorthand value defaults to `flex-basis: 0%`. The reason we had to change it to `auto` in the `flex-shrink` example is that with the basis set to `0`, the items would ignore their width and start from `0`, so they would never overflow the container. They would grow evenly to fill it, and `flex-shrink` would have no effect. Using `auto` as a flex-basis tells the item to check for a width declaration (`width: 250px`).
 
 <div class="lesson-note" markdown="1">
 
@@ -86,5 +86,7 @@ It *is* possible to get fancy, and set up layouts where some columns relate to e
 
 1. Read [W3C's "7.1.1 Basic Values of 'flex'"](https://www.w3.org/TR/css-flexbox-1/#flex-common) to understand the basic values of common flex shorthand values.
 1. [MDN's documentation on flex](https://developer.mozilla.org/en-US/docs/Web/CSS/flex) summarizes the entire flex shorthand values, as well as introduces some new syntax that hasn't been covered in the previous article.
+1. Read [MDN's "Controlling ratios of flex items along the main axis"](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Controlling_ratios_of_flex_items_along_the_main_axis) to learn how positive and negative free space interact with `flex-basis`, `flex-grow`, and `flex-shrink`.
 
 </div>
+
