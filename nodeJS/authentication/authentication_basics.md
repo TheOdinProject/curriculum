@@ -348,7 +348,7 @@ The second argument is the length of the "salt" to use in the hashing function; 
 
 Usually, the salt is stored in the database alongside the hashed value. However, in our case, there is no need to store the salt separately because the `bcryptjs` hashing algorithm automatically incorporates the salt within the hash itself.
 
-The hash function is somewhat slow, so all of the DB storage stuff needs to go inside the callback. Check to see if you've got this working by signing up a new user with a password, then go look at your DB entries to see how it's being stored. If you've done it right, your password should have been transformed into a really long random string.
+The hash function is asynchronous and somewhat slow, so it must be awaited before doing any of the DB storage stuff. Check to see if you've got this working by signing up a new user with a password, then go look at your DB entries to see how it's being stored. If you've done it right, your password should have been transformed into a really long random string.
 
 It's important to note that *how* hashing works, especially in the context of passwords, is beyond the scope of this lesson.
 
