@@ -192,7 +192,7 @@ div.innerHTML = "<span>Hello World!</span>";
 #### Security risks of innerHTML
 
 Using textContent is preferred over innerHTML for adding text, as innerHTML should be used sparingly to avoid potential security risks.
-To understand the dangers of using innerHTML, watch this [video about preventing the most common cross-site scripting attack](https://youtube.com/watch?v=ns1LX6mEvyM).
+To understand the dangers of using innerHTML, watch this [video about preventing the most common cross-site scripting attack](https://www.youtube.com/watch?v=ns1LX6mEvyM).
 
 </div>
 
