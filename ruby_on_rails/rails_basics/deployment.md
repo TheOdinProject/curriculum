@@ -162,7 +162,7 @@ Can deploy both servers and databases.
 
 ##### Railway.app: Free Plan
 
-- New accounts start with a 30-day trial that has a one-time grant of $5 and higher limits, then continue on the Free plan.
+- New accounts start with a 30-day trial that has a one-time grant of $5 and higher limits. When it ends your services stop: switch to the Free plan on Railway's [Plans page](https://railway.com/workspace/plans), then redeploy.
 - The Free plan includes $5 of usage each month and needs no credit card. You can deploy one project with up to 3 services (servers and databases).
 - On the Free plan, services are put to sleep after 5 to 10 minutes without outbound traffic and wake up on the next request. They stop until the next billing cycle once the $5 is used up.
 
