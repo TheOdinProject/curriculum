@@ -160,12 +160,11 @@ Can deploy both servers and databases.
 - Pay for what you use model.
 - $5 a month should be enough to host four applications.
 
-##### Railway.app: Free Trial
+##### Railway.app: Free Plan
 
-- One-time grant of $5 in credits that expire in 30 days.
-- The remaining balance carries over to a plan, if you decide to upgrade.
-- More complex apps with more traffic may consume all free credits before the 30 days.
-- Applications are never put to sleep when inactive.
+- New accounts start with a 30-day trial that has a one-time grant of $5 and higher limits. When it ends your services stop: switch to the Free plan on Railway's [Plans page](https://railway.com/workspace/plans), then redeploy.
+- The Free plan includes $5 of usage each month and needs no credit card. You can deploy one project with up to 3 services (servers and databases).
+- On the Free plan, services are put to sleep after 5 to 10 minutes without outbound traffic and wake up on the next request. They stop until the next billing cycle once the $5 is used up.
 
 ##### Railway.app: Links
 
